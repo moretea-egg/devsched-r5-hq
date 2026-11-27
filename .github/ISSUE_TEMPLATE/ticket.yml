@@ -1,0 +1,68 @@
+name: DevScheduler 工单
+description: 在 hq 台账上开一张研发工单（代码与 PR 只在 lab）
+title: "[ticket] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本仓（moretea-egg/devsched-r5-hq）只记工单、状态和证据引用。业务代码与 PR 只在 https://github.com/archiejc/devsched-r5-lab 。
+        关闭、合并、部署须经 Dr.Shell 由 Jiachen 复核。不要在本 issue 里贴密钥。
+  - type: textarea
+    id: scope
+    attributes:
+      label: 范围
+      description: 做什么、不做什么。试验票写明目标仓是 devsched-r5-lab。
+    validations:
+      required: true
+  - type: textarea
+    id: sops
+    attributes:
+      label: 具名 SOP
+      description: 有 SOP 的阶段必须点名文件。
+      value: |
+        - sops/stage1-spec.md
+        - sops/stage5-accept.md
+    validations:
+      required: true
+  - type: textarea
+    id: stage_map
+    attributes:
+      label: 阶段 / CLI 对照
+      value: |
+        - 1 Spec 审查：Codex CLI 只读（云端电脑 Codex CLI，不是 Cursor Cloud Agent）；SOP: sops/stage1-spec.md
+        - 2 前端：Grok CLI（本票 worktree；本试验不用 agy）
+        - 3 常规编码：Grok CLI（本票 worktree；本试验不用 pi/Kapitsa）
+        - 4A 写测试：Grok CLI（新会话，本票 worktree）
+        - 4B 跑测试：Runner 无头执行（允许在本票 worktree 安装 Playwright）
+        - 5 独立验收：另一路 Codex CLI 只读，核验与 4B 同一 SHA；SOP: sops/stage5-accept.md；作者不自验
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: 权限
+      description: 写权限边界。默认只允许写本票独占 worktree。
+      value: 只允许写本票独占 worktree。
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: 开销
+      value: 一张票；云端电脑上的 Grok CLI + Codex CLI。4B 允许在本票 worktree 内安装 Playwright。
+    validations:
+      required: true
+  - type: textarea
+    id: release
+    attributes:
+      label: 发布边界
+      value: 只开 PR，不合并、不部署、不自动关票。关闭 / 合并 / 部署等待 Jiachen 经 Dr.Shell 复核。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据引用
+      description: 固定 SHA、原始测试日志 / 退出码 / 截图路径。没有时写“尚未产生”。
+      value: 尚未产生
